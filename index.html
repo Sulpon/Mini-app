@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAU/USD backtest</title>
+<meta name="claude:search" content="A Telegram Mini App style results page for a gold (XAU/USD) trading backtest. It shows win rate and net R at a chosen target of 1R, 3R or 5R, an equity curve, hit rates, breakdowns by killzone, entry timeframe and HTF alignment, the most used confluences, and a list of every logged trade. Gold header on a light or dark ground, like a compact trading journal dashboard.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:var(--tg-theme-bg-color,light-dark(#ffffff,#0e1013));--card:var(--tg-theme-secondary-bg-color,light-dark(#f4f2ec,#181b20));--ink:var(--tg-theme-text-color,light-dark(#16140f,#f1efe9));--mute:var(--tg-theme-hint-color,light-dark(#6b665c,#9a968d));--gold:#d9a521;--gold-d:light-dark(#8a6208,#f0c24b);--win:light-dark(#1f8a4c,#3ccf7a);--loss:light-dark(#c9302c,#ff6b66);--line:light-dark(#e4e0d6,#2a2e35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
+h2{font-size:19px;margin-bottom:12px}
+main{max-width:720px;margin:0 auto;padding:0 16px 40px}
+section{margin-top:28px}
+.box{background:var(--card);border-radius:14px;padding:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--gold);color:#1a1405;padding:20px 16px 18px}
+header .in{max-width:720px;margin:0 auto}
+header small{font-size:13px;opacity:.75;display:block;margin-bottom:6px}
+header h1{font-size:34px}
+#finding{font-size:16px;margin:8px 0 14px;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #1a1405;background:transparent;color:#1a1405;cursor:pointer}
+.chips button[aria-pressed=true]{background:#1a1405;color:var(--gold)}
+.chips button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(min-width:560px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi b{display:block;font:600 26px Outfit,sans-serif}
+.kpi span{font-size:13px;color:var(--mute)}
+</style>
+<header><div class="in">
+<small id="upd">XAU/USD · backtest</small>
+<h1>XAU/USD backtest</h1>
+<p id="finding"></p>
+<div class="chips" role="group" aria-label="Target">
+<button id="t1" data-t="1" aria-pressed="false">1R target</button>
+<button id="t3" data-t="3" aria-pressed="true">3R target</button>
+<button id="t5" data-t="5" aria-pressed="false">5R target</button>
+</div>
+</div></header>
+<main>
+<div class="kpis" id="kpis"></div>
+
+<style>
+#eq{width:100%;height:180px;display:block}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section><h2>Equity curve</h2><div class="box"><svg id="eq" role="img" aria-label="Cumulative R by trade"></svg>
+<p class="note">Each trade risks 1R. A win means the chosen target was hit. A loss counts as −1R.</p></div></section>
+
+<style>
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;background:var(--gold);border-radius:6px}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+.bar small{color:var(--mute)}
+</style>
+<section><h2>How far price ran</h2><div class="box bars" id="hits"></div></section>
+<section><h2>By killzone</h2><div class="box bars" id="bykz"></div></section>
+<section><h2>By entry timeframe</h2><div class="box bars" id="bytf"></div></section>
+<section><h2>Pro vs counter HTF</h2><div class="box bars" id="bybias"></div></section>
+<section><h2>Most used confluences</h2><div class="box bars" id="byset"></div></section>
+
+<style>
+.trade{background:var(--card);border-radius:14px;margin-bottom:10px}
+.trade summary{list-style:none;cursor:pointer;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;min-height:44px}
+.trade summary::-webkit-details-marker{display:none}
+.trade summary:focus-visible{outline:2px solid var(--gold);border-radius:14px}
+.trade .t{font-weight:600}
+.trade .r{font:600 20px Outfit,sans-serif;color:var(--gold-d);text-align:end}
+.trade .m{font-size:13px;color:var(--mute)}
+.trade .d{padding:0 14px 14px;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-size:13px}
+.ok{color:var(--win);font-weight:600}.no{color:var(--loss);font-weight:600}
+</style>
+<section><h2>Trades</h2><div id="list"></div></section>
+<p class="note" id="foot"></p>
+</main>
+
+<script type="application/json" id="seed">{"updated":"2026-12-14T16:05:00Z","trades":[{"id":"1","start":"2026-09-01T07:31:00.000Z","end":"2026-09-01T08:09:00.000Z","kz":"Frankfurt","tf":"M1","bias":"Pro","context":["1D Long","4H Long","4H i-Short","m15 Short"],"setup":["1D Imb","4H Imb","M15 Inverse","M15 Imb","m15 Trendline Break","M1 ChoCh","M1 Imb"],"r1":true,"r3":true,"r5":true,"ddBefore":-0.3,"ddAfter":0.6,"maxRR":5.4,"comments":""}]}</script>
+<script>
+{
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg&&tg.initData!==undefined){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#d9a521')}catch(e){}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>isFinite(x)?Math.round(x*100)+'%':'–';
+const num=(x,d=1)=>isFinite(x)?(+x).toFixed(d):'–';
+const sgn=x=>isFinite(x)?(x>0?'+':'')+(+x).toFixed(1)+'R':'–';
+let data=JSON.parse(document.getElementById('seed').textContent),T=3;
+const won=(t,k)=>k==1?t.r1:k==3?t.r3:t.r5;
+const avg=a=>{a=a.filter(v=>typeof v==='number');return a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN};
+
+function group(trades,keyFn){
+  const m=new Map();
+  for(const t of trades){for(const k of [].concat(keyFn(t)||'—')){if(!m.has(k))m.set(k,[]);m.get(k).push(t)}}
+  return [...m.entries()].map(([k,ts])=>({k,n:ts.length,w:ts.filter(t=>won(t,T)).length/ts.length})).sort((a,b)=>b.n-a.n||b.w-a.w);
+}
+function bars(id,rows,lim){
+  document.getElementById(id).innerHTML=rows.slice(0,lim||rows.length).map(r=>`<div class="bar"><span>${esc(r.k)}</span><div class="tr"><div class="fl" style="width:${Math.round(r.w*100)}%"></div></div><em>${pct(r.w)} <small>(${r.n})</small></em></div>`).join('')||'<span class="note">No trades yet</span>';
+}
+function drawEq(){
+  const svg=document.getElementById('eq'),W=svg.clientWidth||320,H=180,p=28;
+  const ts=[...data.trades].sort((a,b)=>new Date(a.start)-new Date(b.start));
+  let c=0;const pts=[0,...ts.map(t=>c+=won(t,T)?T:-1)];
+  const mx=Math.max(1,...pts),mn=Math.min(0,...pts),n=Math.max(1,pts.length-1);
+  const x=i=>p+i*(W-p*2)/n,y=v=>H-p-(v-mn)*(H-p*2)/(mx-mn||1);
+  const line=pts.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<line x1="${p}" x2="${W-p}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-width="1.5"/>
+  <path d="${line}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/>
+  ${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--gold)"/>`).join('')}
+  <text x="${W-p}" y="${Math.max(14,y(pts[pts.length-1])-10)}" text-anchor="end" fill="var(--ink)" font-size="14" font-weight="600">${sgn(pts[pts.length-1])}</text>
+  <text x="${p}" y="${y(0)+18}" fill="var(--mute)" font-size="12">0R</text>`;
+}
+function render(){
+  const tr=data.trades,n=tr.length,w=tr.filter(t=>won(t,T)).length,net=w*T-(n-w);
+  document.getElementById('upd').textContent='Updated '+new Date(data.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
+  document.getElementById('finding').textContent=n?`${n} trade${n>1?'s':''} · ${pct(w/n)} hit ${T}R · ${sgn(net)} net`+(n<30?' · too few trades to judge yet':''):'No trades logged yet';
+  const k=[[n,'Trades'],[pct(n?w/n:NaN),`Win rate at ${T}R`],[sgn(net),`Net at ${T}R`],[num(avg(tr.map(t=>t.maxRR))),'Avg max RR'],[num(avg(tr.map(t=>t.ddBefore)),2)+'R','Avg drawdown before 1R'],[num(avg(tr.map(t=>t.ddAfter)),2)+'R','Avg drawdown after 1R'],[pct(avg(tr.map(t=>t.bias==='Pro'?1:0))),'With HTF bias'],[n?(net/n>0?'+':'')+num(net/n,2)+'R':'–','Expectancy per trade']];
+  document.getElementById('kpis').innerHTML=k.map(([v,l])=>`<div class="kpi box"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  const hr=[1,3,5].map(r=>({k:r+'R reached',n,w:n?tr.filter(t=>won(t,r)).length/n:0}));
+  document.getElementById('hits').innerHTML=hr.map(r=>`<div class="bar"><span>${r.k}</span><div class="tr"><div class="fl" style="width:${Math.round(r.w*100)}%"></div></div><em>${pct(r.w)} <small>(${r.n})</small></em></div>`).join('');
+  bars('bykz',group(tr,t=>t.kz));
+  bars('bytf',group(tr,t=>t.tf));
+  bars('bybias',group(tr,t=>t.bias));
+  bars('byset',group(tr,t=>t.setup),8);
+  const yn=b=>b?'<span class="ok">✓</span>':'<span class="no">✗</span>';
+  document.getElementById('list').innerHTML=[...tr].sort((a,b)=>new Date(b.start)-new Date(a.start)).map(t=>{
+    const d=t.start?new Date(t.start):null;
+    return `<details class="trade"><summary><span class="t">#${esc(t.id)} · ${esc(t.kz||'—')} · ${esc(t.tf||'—')}</span><span class="r">${esc(num(t.maxRR))}R</span><span class="m">${d?esc(d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})):'No date'} · ${esc(t.bias||'—')}</span><span class="m" style="text-align:end">max</span></summary>
+    <div class="d">1R ${yn(t.r1)} · 3R ${yn(t.r3)} · 5R ${yn(t.r5)} · DD before 1R ${esc(num(t.ddBefore,2))} · after ${esc(num(t.ddAfter,2))}
+    <div class="m" style="margin-top:8px">Context</div><div class="tags">${(t.context||[]).map(c=>`<span>${esc(c)}</span>`).join('')||'—'}</div>
+    <div class="m">Confluences</div><div class="tags">${(t.setup||[]).map(c=>`<span>${esc(c)}</span>`).join('')||'—'}</div>
+    ${t.comments?`<div>${esc(t.comments)}</div>`:''}</div></details>`}).join('');
+  document.getElementById('foot').textContent='Data from the XAU/USD backtest database in Notion.';
+  drawEq();
+}
+for(const b of document.querySelectorAll('.chips button'))b.addEventListener('click',()=>{
+  T=+b.dataset.t;for(const o of document.querySelectorAll('.chips button'))o.setAttribute('aria-pressed',o===b);
+  try{tg&&tg.HapticFeedback&&tg.HapticFeedback.selectionChanged()}catch(e){}
+  render();
+});
+const eqObs=new ResizeObserver(drawEq);eqObs.observe(document.getElementById('eq'));
+render();
+fetch('data.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.trades)){data=j;render()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

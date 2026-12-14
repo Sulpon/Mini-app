@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-14T16:05:00Z",
+  "trades": [
+    {
+      "id": "1",
+      "start": "2026-09-01T07:31:00.000Z",
+      "end": "2026-09-01T08:09:00.000Z",
+      "kz": "Frankfurt",
+      "tf": "M1",
+      "bias": "Pro",
+      "context": ["1D Long", "4H Long", "4H i-Short", "m15 Short"],
+      "setup": ["1D Imb", "4H Imb", "M15 Inverse", "M15 Imb", "m15 Trendline Break", "M1 ChoCh", "M1 Imb"],
+      "r1": true, "r3": true, "r5": true,
+      "ddBefore": -0.3, "ddAfter": 0.6, "maxRR": 5.4,
+      "comments": ""
+    }
+  ]
+}
