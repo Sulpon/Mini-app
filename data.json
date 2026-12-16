@@ -1,24 +1,36 @@
 {
-  "updated": "2026-12-15T12:47:26Z",
+  "updated": "2026-12-16T06:38:43Z",
   "trades": [
     {
       "id": "2",
       "start": null,
       "end": null,
       "kz": null,
-      "tf": null,
-      "bias": null,
+      "tf": "M1",
+      "bias": "Pro",
       "context": [
         "1D Long",
-        "4H Short"
+        "4H Short",
+        "m15 Short"
       ],
-      "setup": [],
-      "r1": false,
+      "setup": [
+        "1D Sweep",
+        "4H Закреп",
+        "M15 Counter Imb",
+        "M15 Sweep",
+        "m15 Trendline Break",
+        "M1 Sweep",
+        "M1 ChoCh",
+        "m1 Trendline Break",
+        "m1 EMA Break",
+        "M1 Imb"
+      ],
+      "r1": true,
       "r3": false,
       "r5": false,
-      "ddBefore": null,
-      "ddAfter": null,
-      "maxRR": null,
+      "ddBefore": -0.5,
+      "ddAfter": 0,
+      "maxRR": 2.17,
       "comments": ""
     },
     {
