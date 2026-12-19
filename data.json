@@ -1,6 +1,69 @@
 {
-  "updated": "2026-12-19T06:24:38Z",
+  "updated": "2026-12-19T13:21:04Z",
   "trades": [
+    {
+      "id": "3",
+      "start": null,
+      "end": null,
+      "kz": null,
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": false,
+      "r3": false,
+      "r5": false,
+      "ddBefore": null,
+      "ddAfter": null,
+      "maxRR": null,
+      "comments": ""
+    },
+    {
+      "id": "2",
+      "start": "2026-08-20T18:44:00.000+05:00",
+      "end": "2026-08-20T20:01:00.000+05:00",
+      "kz": "NY",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Short"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": true,
+      "r5": true,
+      "ddBefore": -0.9,
+      "ddAfter": 1,
+      "maxRR": 5.6,
+      "comments": ""
+    },
+    {
+      "id": "1",
+      "start": "2026-08-20T12:44:00.000+05:00",
+      "end": "2026-08-20T14:53:00.000+05:00",
+      "kz": "London",
+      "tf": "M1",
+      "bias": "Pro",
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -0.1,
+      "ddAfter": -1,
+      "maxRR": 1.65,
+      "comments": ""
+    },
     {
       "id": "2",
       "start": null,
@@ -13,18 +76,7 @@
         "4H Short",
         "m15 Short"
       ],
-      "setup": [
-        "1D Sweep",
-        "4H Закреп",
-        "M15 Counter Imb",
-        "M15 Sweep",
-        "m15 Trendline Break",
-        "M1 Sweep",
-        "M1 ChoCh",
-        "m1 Trendline Break",
-        "m1 EMA Break",
-        "M1 Imb"
-      ],
+      "setup": [],
       "r1": true,
       "r3": false,
       "r5": false,
@@ -46,15 +98,7 @@
         "4H i-Short",
         "m15 Short"
       ],
-      "setup": [
-        "1D Imb",
-        "4H Imb",
-        "M15 Inverse",
-        "M15 Imb",
-        "m15 Trendline Break",
-        "M1 ChoCh",
-        "M1 Imb"
-      ],
+      "setup": [],
       "r1": true,
       "r3": true,
       "r5": true,
