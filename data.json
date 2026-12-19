@@ -1,11 +1,53 @@
 {
-  "updated": "2026-12-19T13:21:04Z",
+  "updated": "2026-12-19T18:32:06Z",
   "trades": [
     {
-      "id": "3",
-      "start": null,
-      "end": null,
-      "kz": null,
+      "id": "8",
+      "start": "2026-08-24T18:46:00.000+05:00",
+      "end": "2026-08-24T23:08:00.000+05:00",
+      "kz": "Asia",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -0.9,
+      "ddAfter": 0.39,
+      "maxRR": 2.5,
+      "comments": ""
+    },
+    {
+      "id": "7",
+      "start": "2026-08-24T11:31:00.000+05:00",
+      "end": "2026-08-24T16:35:00.000+05:00",
+      "kz": "London",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -0.3,
+      "ddAfter": -1,
+      "maxRR": 1.4,
+      "comments": ""
+    },
+    {
+      "id": "6",
+      "start": "2026-08-24T11:31:00.000+05:00",
+      "end": "2026-08-24T11:33:00.000+05:00",
+      "kz": "Frankfurt",
       "tf": "M1",
       "bias": "Counter",
       "context": [
@@ -17,9 +59,72 @@
       "r1": false,
       "r3": false,
       "r5": false,
-      "ddBefore": null,
-      "ddAfter": null,
-      "maxRR": null,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "maxRR": 0,
+      "comments": ""
+    },
+    {
+      "id": "5",
+      "start": "2026-08-21T18:35:00.000+05:00",
+      "end": "2026-08-21T18:38:00.000+05:00",
+      "kz": "NY",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": false,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "maxRR": 0,
+      "comments": ""
+    },
+    {
+      "id": "4",
+      "start": "2026-08-21T15:16:00.000+05:00",
+      "end": "2026-08-21T15:27:00.000+05:00",
+      "kz": "Lunch",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": false,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "maxRR": 0.2,
+      "comments": ""
+    },
+    {
+      "id": "3",
+      "start": "2026-08-21T12:10:00.000+05:00",
+      "end": "2026-08-21T12:22:00.000+05:00",
+      "kz": "London",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": false,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "maxRR": 0.2,
       "comments": ""
     },
     {
