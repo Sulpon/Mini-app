@@ -1,6 +1,90 @@
 {
-  "updated": "2026-12-21T09:14:29Z",
+  "updated": "2026-12-21T19:13:21Z",
   "trades": [
+    {
+      "id": "12",
+      "start": "2026-08-26T11:16:00.000+05:00",
+      "end": "2026-08-26T18:16:00.000+05:00",
+      "kz": "Frankfurt",
+      "tf": "M1",
+      "bias": "Pro",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Short"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": true,
+      "r5": true,
+      "ddBefore": 0,
+      "ddAfter": -0.6,
+      "maxRR": 5,
+      "comments": ""
+    },
+    {
+      "id": "11",
+      "start": "2026-08-25T20:18:00.000+05:00",
+      "end": "2026-08-25T20:41:00.000+05:00",
+      "kz": "NY",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Short"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": true,
+      "r5": false,
+      "ddBefore": -0.1,
+      "ddAfter": -1,
+      "maxRR": 3,
+      "comments": ""
+    },
+    {
+      "id": "10",
+      "start": "2026-08-25T15:51:00.000+05:00",
+      "end": "2026-08-25T17:24:00.000+05:00",
+      "kz": "Lunch",
+      "tf": "M1",
+      "bias": "Pro",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -0.1,
+      "ddAfter": -1,
+      "maxRR": 2.27,
+      "comments": ""
+    },
+    {
+      "id": "9",
+      "start": "2026-08-25T12:33:00.000+05:00",
+      "end": "2026-08-25T13:24:00.000+05:00",
+      "kz": "London",
+      "tf": "M1",
+      "bias": "Counter",
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "setup": [],
+      "r1": true,
+      "r3": false,
+      "r5": false,
+      "ddBefore": -0.6,
+      "ddAfter": -1,
+      "maxRR": 2,
+      "comments": ""
+    },
     {
       "id": "8",
       "start": "2026-08-24T18:46:00.000+05:00",
