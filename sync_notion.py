@@ -102,6 +102,7 @@ def main():
             "comment": val(p, "Comments") or "",
             "url": row.get("url", ""),
             **early.get(number, {}),
+            **({"atFormation": True} if (val(p, "Comments") or "").startswith("Candle that formed") else {}),
         })
     out = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
