@@ -7,7 +7,7 @@ Needs two environment variables:
 import json
 import os
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 TOKEN = os.environ["NOTION_TOKEN"]
 DB_ID = os.environ.get("NOTION_DATABASE_ID") or "ea8ae45db2f0838ea12101a285c28ebf"
@@ -46,7 +46,7 @@ def val(props, name):
     v = p[t]
     if t in ("title", "rich_text"):
         return "".join(x["plain_text"] for x in v).strip()
-    if t == "select":
+    if t in ("select", "status"):
         return v["name"] if v else None
     if t == "multi_select":
         return [x["name"] for x in v]
@@ -57,31 +57,51 @@ def val(props, name):
     return None
 
 
-def tick(props, name):
-    return val(props, name) == "✅"
+LOCAL = timezone(timedelta(hours=5))  # Asia/Qyzylorda
+
+
+def first(v):
+    return v[0] if isinstance(v, list) and v else (v or "")
 
 
 def main():
+    # Early-entry estimates were read from the screenshots, so Notion has no column for them.
+    with open("early_entry.json", encoding="utf-8") as f:
+        early = json.load(f)
     trades = []
     for row in query():
         p = row["properties"]
-        date = val(p, "Entry Time") or {}
+        start = (val(p, "Entry Time") or {}).get("start")
+        max_rr = val(p, "Max RR")
+        if not start or max_rr is None:
+            continue  # empty or unfinished row
+        when = datetime.fromisoformat(start.replace("Z", "+00:00"))
+        if when.tzinfo:
+            when = when.astimezone(LOCAL)
+        number = val(p, "Pair") or row["id"][:6]
+        context = val(p, "Context") or []
+        frames = {c.split(" ", 1)[0]: [] for c in context}
+        for c in context:
+            frame, _, side = c.partition(" ")
+            frames[frame].append(side)
         trades.append({
-            "id": val(p, "Pair") or row["id"][:6],
-            "start": date.get("start"),
-            "end": date.get("end"),
+            "id": number,
+            "n": int(number) if number.isdigit() else number,
+            "date": when.strftime("%Y-%m-%d"),
+            "time": when.strftime("%H:%M"),
             "kz": val(p, "KZ"),
-            "tf": val(p, "TF"),
-            "bias": val(p, "Pro/Counter HTF"),
-            "context": val(p, "Context") or [],
-            "setup": val(p, "Multi-select") or [],
-            "r1": tick(p, "1RR"),
-            "r3": tick(p, "3RR"),
-            "r5": tick(p, "5RR"),
+            "setup": first(val(p, "Setup")),
+            "bias": first(val(p, "Daily Bias")),
+            "htf": first(val(p, "Pro/Counter HTF")),
+            "strategy": first(val(p, "Strategy")),
+            "confluences": val(p, "Confluences") or [],
+            "context": context,
+            "maxRR": max_rr,
             "ddBefore": val(p, "Drawdown before 1RR"),
             "ddAfter": val(p, "Drawdown after 1RR"),
-            "maxRR": val(p, "Max RR"),
-            "comments": val(p, "Comments") or "",
+            "comment": val(p, "Comments") or "",
+            "url": row.get("url", ""),
+            **early.get(number, {}),
         })
     out = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),

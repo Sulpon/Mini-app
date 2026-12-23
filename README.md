@@ -4,7 +4,7 @@ A results dashboard that opens inside Telegram. It reads every trade from the
 XAU/USD backtest database in Notion and updates itself every hour.
 
 Files:
-- `index.html` – the Mini App (uses your Telegram theme, haptics on taps)
+- `index.html` – the Mini App: dashboard, calendar, trade log, reports
 - `data.json` – the trades (rewritten by the sync)
 - `sync_notion.py` – pulls the trades from Notion
 - `.github/workflows/sync.yml` – runs the sync every hour on GitHub
@@ -39,5 +39,8 @@ GitHub Pages sites are public. Anyone who has the link can see your trades.
 - If you rename a column in Notion, rename it in `sync_notion.py` too
   (`val(p, "Column name")`).
 - To track another database, set a repository variable `NOTION_DATABASE_ID`.
-- Win/loss logic: a trade wins at the chosen target (1R/3R/5R) if that box is ✅,
-  otherwise it counts as −1R.
+- Win/loss logic: a trade wins at the chosen target (1R/2R/3R/5R) if Max RR
+  reached it, otherwise it counts as -1R. Rows without a time or Max RR are skipped.
+- `early_entry.json` holds the "At FVG formation" estimates per trade number.
+  New trades have none and count as recorded.
+- Review and daily notes are stored on the device that wrote them.

@@ -1,160 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XAU/USD backtest</title>
-<meta name="claude:search" content="A Telegram Mini App style results page for a gold (XAU/USD) trading backtest. It shows win rate and net R at a chosen target of 1R, 3R or 5R, an equity curve, hit rates, breakdowns by killzone, entry timeframe and HTF alignment, the most used confluences, and a list of every logged trade. Gold header on a light or dark ground, like a compact trading journal dashboard.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAU/USD Journal</title>
+<meta name="claude:search" content="A Telegram Mini App trade journal for an XAU/USD backtest synced from Notion. It shows net R, win rate, a score, an equity curve, a results calendar, a filterable trade log and breakdown reports.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:var(--tg-theme-bg-color,light-dark(#ffffff,#0e1013));--card:var(--tg-theme-secondary-bg-color,light-dark(#f4f2ec,#181b20));--ink:var(--tg-theme-text-color,light-dark(#16140f,#f1efe9));--mute:var(--tg-theme-hint-color,light-dark(#6b665c,#9a968d));--gold:#d9a521;--gold-d:light-dark(#8a6208,#f0c24b);--win:light-dark(#1f8a4c,#3ccf7a);--loss:light-dark(#c9302c,#ff6b66);--line:light-dark(#e4e0d6,#2a2e35)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;margin:0;line-height:1.1}
-h2{font-size:19px;margin-bottom:12px}
-main{max-width:720px;margin:0 auto;padding:0 16px 40px}
-section{margin-top:28px}
-.box{background:var(--card);border-radius:14px;padding:14px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-header{background:var(--gold);color:#1a1405;padding:20px 16px 18px}
-header .in{max-width:720px;margin:0 auto}
-header small{font-size:13px;opacity:.75;display:block;margin-bottom:6px}
-header h1{font-size:34px}
-#finding{font-size:16px;margin:8px 0 14px;font-weight:500}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #1a1405;background:transparent;color:#1a1405;cursor:pointer}
-.chips button[aria-pressed=true]{background:#1a1405;color:var(--gold)}
-.chips button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-@media(min-width:560px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.kpi b{display:block;font:600 26px Outfit,sans-serif}
-.kpi span{font-size:13px;color:var(--mute)}
-</style>
-<header><div class="in">
-<small id="upd">XAU/USD · backtest</small>
-<h1>XAU/USD backtest</h1>
-<p id="finding"></p>
-<div class="chips" role="group" aria-label="Target">
-<button id="t1" data-t="1" aria-pressed="false">1R target</button>
-<button id="t3" data-t="3" aria-pressed="true">3R target</button>
-<button id="t5" data-t="5" aria-pressed="false">5R target</button>
-</div>
-</div></header>
-<main>
-<div class="kpis" id="kpis"></div>
-
-<style>
-#eq{width:100%;height:180px;display:block}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-</style>
-<section><h2>Equity curve</h2><div class="box"><svg id="eq" role="img" aria-label="Cumulative R by trade"></svg>
-<p class="note">Each trade risks 1R. A win means the chosen target was hit. A loss counts as −1R.</p></div></section>
-
-<style>
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
-.bar .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar .fl{height:100%;background:var(--gold);border-radius:6px}
-.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
-.bar small{color:var(--mute)}
-</style>
-<section><h2>How far price ran</h2><div class="box bars" id="hits"></div></section>
-<section><h2>By killzone</h2><div class="box bars" id="bykz"></div></section>
-<section><h2>By entry timeframe</h2><div class="box bars" id="bytf"></div></section>
-<section><h2>Pro vs counter HTF</h2><div class="box bars" id="bybias"></div></section>
-<section><h2>Most used confluences</h2><div class="box bars" id="byset"></div></section>
-
-<style>
-.trade{background:var(--card);border-radius:14px;margin-bottom:10px}
-.trade summary{list-style:none;cursor:pointer;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;min-height:44px}
-.trade summary::-webkit-details-marker{display:none}
-.trade summary:focus-visible{outline:2px solid var(--gold);border-radius:14px}
-.trade .t{font-weight:600}
-.trade .r{font:600 20px Outfit,sans-serif;color:var(--gold-d);text-align:end}
-.trade .m{font-size:13px;color:var(--mute)}
-.trade .d{padding:0 14px 14px;font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-.tags span{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2px 10px;font-size:13px}
-.ok{color:var(--win);font-weight:600}.no{color:var(--loss);font-weight:600}
-</style>
-<section><h2>Trades</h2><div id="list"></div></section>
-<p class="note" id="foot"></p>
-</main>
-
-<script type="application/json" id="seed">{"updated":"2026-12-14T16:05:00Z","trades":[{"id":"1","start":"2026-09-01T07:31:00.000Z","end":"2026-09-01T08:09:00.000Z","kz":"Frankfurt","tf":"M1","bias":"Pro","context":["1D Long","4H Long","4H i-Short","m15 Short"],"setup":["1D Imb","4H Imb","M15 Inverse","M15 Imb","m15 Trendline Break","M1 ChoCh","M1 Imb"],"r1":true,"r3":true,"r5":true,"ddBefore":-0.3,"ddAfter":0.6,"maxRR":5.4,"comments":""}]}</script>
+:root{--bg:#f6f6f9;--card:#fff;--ink:#17171f;--mut:#6b6b7b;--line:#e6e6ee;--acc:#5b4bd6;--up:#0f8a63;--dn:#c93b45;--upbg:#e3f4ed;--dnbg:#fbe8ea}
+@media(prefers-color-scheme:dark){:root{--bg:#111116;--card:#1a1a22;--ink:#ececf3;--mut:#9a9aad;--line:#2b2b37;--acc:#9b8dff;--up:#3fc492;--dn:#f0707a;--upbg:#143327;--dnbg:#3a1c21}}
+:root[data-theme=light]{--bg:#f6f6f9;--card:#fff;--ink:#17171f;--mut:#6b6b7b;--line:#e6e6ee;--acc:#5b4bd6;--up:#0f8a63;--dn:#c93b45;--upbg:#e3f4ed;--dnbg:#fbe8ea}
+:root[data-theme=dark]{--bg:#111116;--card:#1a1a22;--ink:#ececf3;--mut:#9a9aad;--line:#2b2b37;--acc:#9b8dff;--up:#3fc492;--dn:#f0707a;--upbg:#143327;--dnbg:#3a1c21}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 8px 0 0}h2{font-size:13px;margin:0 0 10px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
+nav,.seg{display:flex;gap:4px;align-items:center}.sp{flex:1}
+main{padding:16px 20px 60px;max-width:1180px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+.tile small{color:var(--mut);display:block}.tile b{font-size:24px;font-variant-numeric:tabular-nums}.tile span{display:block;color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:12px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+svg{width:100%;height:auto;display:block}svg text{font-size:11px;fill:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.1fr);gap:4px}
+.cal>div,.cal>button{min-height:62px;border-radius:8px;border:1px solid var(--line);padding:4px 6px;font-size:12px;text-align:left;overflow:hidden}
+.cal>.h{min-height:0;border:0;color:var(--mut)}.cal .w{background:var(--upbg)}.cal .l{background:var(--dnbg)}.cal .x{border:0}
+.cal b{display:block;font-size:13px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500;font-size:12px}
+tbody tr[data-id]{cursor:pointer}tbody tr[data-id]:hover{background:var(--bg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin:2px;font-size:12px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(620px,94vw);max-height:90vh;padding:18px}
+dialog::backdrop{background:#0008}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.f label{font-size:12px;color:var(--mut)}.f input,.f select{width:100%;color:var(--ink)}
+textarea{width:100%;min-height:80px}a{color:var(--acc)}
+#flt{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-bottom:12px}
+#flt details{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 10px}#flt summary{cursor:pointer}
+#flt .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-width:760px}#flt .chips button{font-size:12px;padding:3px 9px;border-radius:20px}
+@media(max-width:600px){main,header{padding-left:10px;padding-right:10px}.cal{gap:2px}.cal>div,.cal>button{padding:2px;font-size:10px}.cal b{font-size:11px}}
+</style></head><body>
+<header><h1>XAU Journal</h1><nav id="nav"></nav><span class="sp"></span>
+<div class="seg"><span class="mut">Exit at</span><span id="tg" class="seg"></span></div>
+<div class="seg"><span class="mut">Entry</span><span id="en" class="seg"></span></div>
+</header>
+<main><div id="flt"></div><div id="main"><p class="mut">Loading trades…</p></div></main>
+<dialog id="dlg"></dialog>
 <script>
-{
-const tg=window.Telegram&&window.Telegram.WebApp;
-if(tg&&tg.initData!==undefined){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#d9a521')}catch(e){}}
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=x=>isFinite(x)?Math.round(x*100)+'%':'–';
-const num=(x,d=1)=>isFinite(x)?(+x).toFixed(d):'–';
-const sgn=x=>isFinite(x)?(x>0?'+':'')+(+x).toFixed(1)+'R':'–';
-let data=JSON.parse(document.getElementById('seed').textContent),T=3;
-const won=(t,k)=>k==1?t.r1:k==3?t.r3:t.r5;
-const avg=a=>{a=a.filter(v=>typeof v==='number');return a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN};
-
-function group(trades,keyFn){
-  const m=new Map();
-  for(const t of trades){for(const k of [].concat(keyFn(t)||'—')){if(!m.has(k))m.set(k,[]);m.get(k).push(t)}}
-  return [...m.entries()].map(([k,ts])=>({k,n:ts.length,w:ts.filter(t=>won(t,T)).length/ts.length})).sort((a,b)=>b.n-a.n||b.w-a.w);
-}
-function bars(id,rows,lim){
-  document.getElementById(id).innerHTML=rows.slice(0,lim||rows.length).map(r=>`<div class="bar"><span>${esc(r.k)}</span><div class="tr"><div class="fl" style="width:${Math.round(r.w*100)}%"></div></div><em>${pct(r.w)} <small>(${r.n})</small></em></div>`).join('')||'<span class="note">No trades yet</span>';
-}
-function drawEq(){
-  const svg=document.getElementById('eq'),W=svg.clientWidth||320,H=180,p=28;
-  const ts=[...data.trades].sort((a,b)=>new Date(a.start)-new Date(b.start));
-  let c=0;const pts=[0,...ts.map(t=>c+=won(t,T)?T:-1)];
-  const mx=Math.max(1,...pts),mn=Math.min(0,...pts),n=Math.max(1,pts.length-1);
-  const x=i=>p+i*(W-p*2)/n,y=v=>H-p-(v-mn)*(H-p*2)/(mx-mn||1);
-  const line=pts.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=`<line x1="${p}" x2="${W-p}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-width="1.5"/>
-  <path d="${line}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/>
-  ${pts.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--gold)"/>`).join('')}
-  <text x="${W-p}" y="${Math.max(14,y(pts[pts.length-1])-10)}" text-anchor="end" fill="var(--ink)" font-size="14" font-weight="600">${sgn(pts[pts.length-1])}</text>
-  <text x="${p}" y="${y(0)+18}" fill="var(--mute)" font-size="12">0R</text>`;
-}
+"use strict";
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const VIEWS=['dashboard','trades','reports'];
+const tg=window.Telegram&&window.Telegram.WebApp,inTg=!!(tg&&tg.initData);
+if(inTg){try{tg.ready();tg.expand();const th=()=>document.documentElement.dataset.theme=tg.colorScheme;th();tg.onEvent('themeChanged',th)}catch(e){}}
+const buzz=()=>{try{inTg&&tg.HapticFeedback.selectionChanged()}catch(e){}};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'{}');localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return v===undefined?{}:false}};
+let T=[],DAYS=store('xj-days'),NOTES=store('xj-notes'),UPDATED='',S={view:'dashboard',k:2,early:false,month:null,f:{kz:'',setup:'',res:''},g:{strategy:'',htf:'',conf:[]}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('xj')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('xj',JSON.stringify(S))}catch(e){}};
+const view=()=>VIEWS.includes(S.view)?S.view:'dashboard';
+const rr=t=>{const m=+t.maxRR||0;if(!S.early||t.atFormation)return m;const x=+t.shift||0;return Math.max(0,(m-x)/(1+x))};
+const res=t=>rr(t)>=S.k?S.k:-1;
+const R=(v,d=1)=>(v>0?'+':'')+(Math.round(v*100)/100).toFixed(Number.isInteger(v)?0:d)+'R';
+const cls=v=>v>0?'up':v<0?'dn':'mut';
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const sorted=()=>[...T].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)||a.n-b.n);
+const match=t=>{const g=S.g;return(!g.strategy||t.strategy==g.strategy)&&(!g.htf||t.htf==g.htf)&&g.conf.every(c=>(t.confluences||[]).includes(c))};
+let confOpen=false;
+function filters(n){const g=S.g,uniq=a=>[...new Set(a.filter(Boolean))].sort(),sel=(k,label,vals)=>`<select data-g="${k}" aria-label="${label}"><option value="">${label}: all</option>${uniq([...vals,g[k]]).map(x=>`<option${x==g[k]?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ const confs=uniq([...T.flatMap(t=>t.confluences||[]),...g.conf]),on=g.strategy||g.htf||g.conf.length;
+ $('#flt').innerHTML=sel('strategy','Strategy',T.map(t=>t.strategy))+sel('htf','Pro / counter',['Pro','Counter'])+`<details${confOpen?' open':''}><summary>Confluences${g.conf.length?': '+g.conf.length+' selected':': all'}</summary><div class="chips">${confs.map(c=>`<button data-conf="${esc(c)}" class="${g.conf.includes(c)?'on':''}" aria-pressed="${g.conf.includes(c)}">${esc(c)}</button>`).join('')}</div><div class="mut">A trade must have every one you select.</div></details>${on?`<button data-clear>Clear filters</button><span class="mut" style="padding:7px 0">${n} of ${T.length} trades</span>`:''}`;
+ $('#flt details').addEventListener('toggle',e=>confOpen=e.target.open)}
+function group(list,key){const m=new Map();for(const t of list)for(const k of [].concat(key(t))){if(!m.has(k))m.set(k,[]);m.get(k).push(t)}return m}
+function stats(list){const r=list.map(res),w=r.filter(x=>x>0),l=r.filter(x=>x<0);let eq=0,pk=0,dd=0,run=0,ls=0;const curve=r.map(x=>{eq+=x;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);run=x<0?run+1:0;ls=Math.max(ls,run);return eq});
+ return{n:r.length,w:w.length,l:l.length,net:sum(r),wr:r.length?w.length/r.length:0,pf:l.length?sum(w)/-sum(l):null,awl:l.length&&w.length?(sum(w)/w.length)/(-sum(l)/l.length):null,exp:r.length?sum(r)/r.length:0,dd,ls,curve}}
+function days(list){return [...group(list,t=>t.date)].sort().map(([d,a])=>({d,n:a.length,net:sum(a.map(res))}))}
+const tile=(l,v,s,c='')=>`<div class="card tile"><small>${l}</small><b class="${c}">${v}</b><span>${s}</span></div>`;
+function radar(s,ds){const gp=sum(ds.filter(d=>d.net>0).map(d=>d.net)),best=Math.max(0,...ds.map(d=>d.net)),c=x=>Math.max(0,Math.min(100,x));
+ const a=[['Win %',c(s.wr/.6*100)],['Profit factor',c((s.pf??3)/2.5*100)],['Avg win/loss',c((s.awl??3)/2.5*100)],['Recovery',c(s.dd?s.net/s.dd/3*100:s.net>0?100:0)],['Drawdown',c(100-s.dd*10)],['Consistency',gp?c((1-best/gp)*125):0]];
+ const score=Math.round(sum(a.map(x=>x[1]))/6),pt=(i,r)=>[180+r*Math.sin(i*Math.PI/3),105-r*Math.cos(i*Math.PI/3)];
+ const poly=f=>a.map((_,i)=>pt(i,f(i)).join()).join(' ');
+ return `<div class="card"><h2>Journal score: ${score}/100</h2><svg viewBox="0 0 360 215" role="img" aria-label="Score radar">${[25,50,75].map(r=>`<polygon points="${poly(()=>r)}" fill="none" stroke="var(--line)"/>`).join('')}<polygon points="${poly(i=>a[i][1]*.75)}" fill="var(--acc)" fill-opacity=".25" stroke="var(--acc)" stroke-width="2"/>${a.map((x,i)=>{const[X,Y]=pt(i,90);return `<text x="${X}" y="${Y+4}" text-anchor="${i%3==0?'middle':i<3?'start':'end'}">${x[0]} ${Math.round(x[1])}</text>`}).join('')}</svg><div class="mut">Full marks: 60% wins, profit factor 2.5, win/loss 2.5, net 3× drawdown, no drawdown, profit spread over days.</div></div>`}
+function chart(title,vals,labels,bars){if(!vals.length)return `<div class="card"><h2>${title}</h2><p class="mut">No trades yet.</p></div>`;
+ const lo=Math.min(0,...vals),hi=Math.max(0,...vals),W=520,H=215,x0=38,Y=v=>10+(hi-v)/((hi-lo)||1)*(H-35),step=(W-x0-8)/(bars?vals.length:Math.max(1,vals.length));
+ const X=i=>x0+step*(i+(bars?.5:1));
+ let b=bars?vals.map((v,i)=>`<rect x="${X(i)-step*.35}" width="${step*.7}" y="${Math.min(Y(v),Y(0))}" height="${Math.abs(Y(v)-Y(0))||1}" rx="2" fill="var(--${v<0?'dn':'up'})"><title>${labels[i]}: ${R(v)}</title></rect>`).join('')
+ :`<polyline points="${x0},${Y(0)} ${vals.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`+vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="var(--acc)"><title>${labels[i]}: ${R(v)}</title></circle>`).join('');
+ return `<div class="card"><h2>${title}</h2><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">${[hi,0,lo].map(v=>`<line x1="${x0}" x2="${W-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${x0-4}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}R</text>`).join('')}${b}<text x="${x0}" y="${H-5}">${labels[0]}</text><text x="${W-8}" y="${H-5}" text-anchor="end">${labels.at(-1)}</text></svg></div>`}
+function calendar(ds){if(!ds.length)return'';const months=[...new Set(ds.map(d=>d.d.slice(0,7)))];if(!months.includes(S.month))S.month=months.at(-1);
+ const[y,m]=S.month.split('-').map(Number),first=(new Date(y,m-1,1).getDay()+6)%7,len=new Date(y,m,0).getDate(),by=Object.fromEntries(ds.map(d=>[d.d,d]));
+ let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Week'].map(d=>`<div class="h">${d}</div>`).join(''),wk=0,wn=0,total=0;
+ for(let i=0;i<Math.ceil((first+len)/7)*7;i++){const day=i-first+1;
+  if(day<1||day>len)h+='<div class="x"></div>';else{const k=`${S.month}-${String(day).padStart(2,'0')}`,d=by[k];if(d){wk+=d.net;wn+=d.n;total+=d.net}
+   h+=`<button data-day="${k}" class="${d?(d.net>0?'w':d.net<0?'l':''):''}">${day}${DAYS[k]?' ✎':''}${d?`<b class="${cls(d.net)}">${R(d.net)}</b><span class="mut">${d.n} tr</span>`:''}</button>`}
+  if(i%7==6){h+=`<div><span class="mut">${wn} tr</span><b class="${cls(wk)}">${R(wk)}</b></div>`;wk=wn=0}}
+ const name=new Date(y,m-1).toLocaleString('en',{month:'long',year:'numeric'});
+ return `<div class="card"><div class="filters">${months.map(k=>`<button data-month="${k}" class="${k==S.month?'on':''}">${new Date(k+'-15').toLocaleString('en',{month:'short',year:'numeric'})}</button>`).join('')}<span class="sp"></span><h2 style="margin:6px">${name}: <span class="${cls(total)}">${R(total)}</span></h2></div><div class="cal">${h}</div></div>`}
+function rows(list){return `<div class="scroll"><table><thead><tr><th>#</th><th>Date (UTC+5)</th><th>Result</th><th>Max RR</th><th>Strategy</th><th>Session</th><th>Setup</th><th>Side</th><th>HTF</th></tr></thead><tbody>${list.map(t=>`<tr data-id="${esc(t.id)}" tabindex="0"><td>${esc(t.n)}</td><td>${esc(t.date)} ${esc(t.time)}</td><td class="${cls(res(t))}"><b>${R(res(t))}</b></td><td>${rr(t).toFixed(2)}</td><td>${esc(t.strategy)}</td><td>${esc(t.kz)}</td><td>${esc(t.setup)}</td><td>${esc(t.bias)}</td><td>${esc(t.htf)}</td></tr>`).join('')}</tbody></table></div>`}
+function breakdown(title,key){const a=[...group(T.filter(match),key)].map(([k,l])=>[k,stats(l)]).sort((x,y)=>y[1].n-x[1].n);
+ return `<div class="card"><h2>${title}</h2><div class="scroll"><table><thead><tr><th></th><th>Trades</th><th>Win %</th><th>Net</th><th>Per trade</th></tr></thead><tbody>${a.map(([k,s])=>`<tr><td>${esc(k)}${s.n<5?' <span class="mut" title="Under 5 trades">*</span>':''}</td><td>${s.n}</td><td>${Math.round(s.wr*100)}%</td><td class="${cls(s.net)}">${R(s.net)}</td><td class="${cls(s.exp)}">${R(s.exp,2)}</td></tr>`).join('')}</tbody></table></div></div>`}
 function render(){
-  const tr=data.trades,n=tr.length,w=tr.filter(t=>won(t,T)).length,net=w*T-(n-w);
-  document.getElementById('upd').textContent='Updated '+new Date(data.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
-  document.getElementById('finding').textContent=n?`${n} trade${n>1?'s':''} · ${pct(w/n)} hit ${T}R · ${sgn(net)} net`+(n<30?' · too few trades to judge yet':''):'No trades logged yet';
-  const k=[[n,'Trades'],[pct(n?w/n:NaN),`Win rate at ${T}R`],[sgn(net),`Net at ${T}R`],[num(avg(tr.map(t=>t.maxRR))),'Avg max RR'],[num(avg(tr.map(t=>t.ddBefore)),2)+'R','Avg drawdown before 1R'],[num(avg(tr.map(t=>t.ddAfter)),2)+'R','Avg drawdown after 1R'],[pct(avg(tr.map(t=>t.bias==='Pro'?1:0))),'With HTF bias'],[n?(net/n>0?'+':'')+num(net/n,2)+'R':'–','Expectancy per trade']];
-  document.getElementById('kpis').innerHTML=k.map(([v,l])=>`<div class="kpi box"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  const hr=[1,3,5].map(r=>({k:r+'R reached',n,w:n?tr.filter(t=>won(t,r)).length/n:0}));
-  document.getElementById('hits').innerHTML=hr.map(r=>`<div class="bar"><span>${r.k}</span><div class="tr"><div class="fl" style="width:${Math.round(r.w*100)}%"></div></div><em>${pct(r.w)} <small>(${r.n})</small></em></div>`).join('');
-  bars('bykz',group(tr,t=>t.kz));
-  bars('bytf',group(tr,t=>t.tf));
-  bars('bybias',group(tr,t=>t.bias));
-  bars('byset',group(tr,t=>t.setup),8);
-  const yn=b=>b?'<span class="ok">✓</span>':'<span class="no">✗</span>';
-  document.getElementById('list').innerHTML=[...tr].sort((a,b)=>new Date(b.start)-new Date(a.start)).map(t=>{
-    const d=t.start?new Date(t.start):null;
-    return `<details class="trade"><summary><span class="t">#${esc(t.id)} · ${esc(t.kz||'—')} · ${esc(t.tf||'—')}</span><span class="r">${esc(num(t.maxRR))}R</span><span class="m">${d?esc(d.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})):'No date'} · ${esc(t.bias||'—')}</span><span class="m" style="text-align:end">max</span></summary>
-    <div class="d">1R ${yn(t.r1)} · 3R ${yn(t.r3)} · 5R ${yn(t.r5)} · DD before 1R ${esc(num(t.ddBefore,2))} · after ${esc(num(t.ddAfter,2))}
-    <div class="m" style="margin-top:8px">Context</div><div class="tags">${(t.context||[]).map(c=>`<span>${esc(c)}</span>`).join('')||'—'}</div>
-    <div class="m">Confluences</div><div class="tags">${(t.setup||[]).map(c=>`<span>${esc(c)}</span>`).join('')||'—'}</div>
-    ${t.comments?`<div>${esc(t.comments)}</div>`:''}</div></details>`}).join('');
-  document.getElementById('foot').textContent='Data from the XAU/USD backtest database in Notion.';
-  drawEq();
-}
-for(const b of document.querySelectorAll('.chips button'))b.addEventListener('click',()=>{
-  T=+b.dataset.t;for(const o of document.querySelectorAll('.chips button'))o.setAttribute('aria-pressed',o===b);
-  try{tg&&tg.HapticFeedback&&tg.HapticFeedback.selectionChanged()}catch(e){}
-  render();
-});
-const eqObs=new ResizeObserver(drawEq);eqObs.observe(document.getElementById('eq'));
-render();
-fetch('data.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.trades)){data=j;render()}}).catch(()=>{});
-}
-</script>
-</body>
-</html>
+ const v=view();
+ $('#nav').innerHTML=VIEWS.map(x=>`<button data-view="${x}" class="${x==v?'on':''}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('');
+ $('#tg').innerHTML=[1,2,3,5].map(k=>`<button data-k="${k}" class="${k==S.k?'on':''}">${k}R</button>`).join('');
+ $('#en').innerHTML=[['As recorded',false],['At FVG formation',true]].map(([l,e])=>`<button data-early="${e?1:0}" class="${e==S.early?'on':''}">${l}</button>`).join('');
+ const list=sorted().filter(match);filters(list.length);const s=stats(list),ds=days(list),note=`<p class="mut">Each trade counts as +${S.k}R if max RR reached ${S.k}, otherwise -1R. Before spread and fees.${S.early?' Early entries are estimates read from screenshots; '+list.filter(t=>t.shift==null&&!t.atFormation).length+' of these trades have no estimate and count as recorded.':''} Synced from Notion ${esc(UPDATED)}.</p>`;
+ let h='';
+ if(!T.length)h='<div class="card">No trades yet. Log one in Notion; it appears after the next sync.</div>';
+ else if(!list.length)h='<div class="card">No trades match these filters.</div>';
+ else if(v=='dashboard'){const dw=ds.filter(d=>d.net>0).length;
+  h=`<div class="tiles">${tile('Net result',R(s.net),s.n+(s.n==1?' trade · ':' trades · ')+R(s.exp,2)+' each',cls(s.net))}${tile('Win rate',Math.round(s.wr*100)+'%',s.w+(s.w==1?' win · ':' wins · ')+s.l+(s.l==1?' loss':' losses'))}${tile('Profit factor',s.pf?.toFixed(2)??'no losses','gross win ÷ gross loss')}${tile('Avg win / loss',s.awl?.toFixed(2)??'–','')}${tile('Day win rate',Math.round(dw/ds.length*100)+'%',dw+' of '+ds.length+' days')}${tile('Max drawdown',R(-s.dd),'longest losing streak '+s.ls,s.dd?'dn':'')}</div>
+  <div class="grid">${radar(s,ds)}${chart('Equity curve',s.curve,list.map(t=>t.date.slice(5)))}${chart('Daily result',ds.map(d=>d.net),ds.map(d=>d.d.slice(5)),true)}</div>${calendar(ds)}${note}`}
+ else if(v=='trades'){const f=S.f,opt=(k,label,vals)=>`<select data-f="${k}" aria-label="${label}"><option value="">${label}: all</option>${vals.map(x=>`<option${x==f[k]?' selected':''}>${esc(x)}</option>`).join('')}</select>`,u=k=>[...new Set(T.map(t=>t[k]))].sort();
+  const l=list.filter(t=>(!f.kz||t.kz==f.kz)&&(!f.setup||t.setup==f.setup)&&(!f.res||(res(t)>0?'Win':'Loss')==f.res)),fs=stats(l);
+  h=`<div class="card"><div class="filters">${opt('kz','Session',u('kz'))}${opt('setup','Setup',u('setup'))}${opt('res','Result',['Win','Loss'])}<span class="sp"></span><b>${fs.n} trades · ${Math.round(fs.wr*100)}% · <span class="${cls(fs.net)}">${R(fs.net)}</span></b></div>${rows(l.reverse())}</div>${note}`}
+ else h=`<div class="grid">${breakdown('Strategy',t=>t.strategy)}${breakdown('Setup grade',t=>t.setup)}${breakdown('Session',t=>t.kz)}${breakdown('Pro / counter HTF (as tagged)',t=>t.htf)}${breakdown('Weekday',t=>new Date(t.date+'T12:00').toLocaleString('en',{weekday:'long'}))}${breakdown('Side',t=>t.bias)}</div>${breakdown('Confluences (a trade counts under each one it has)',t=>t.confluences?.length?t.confluences:['None'])}<p class="mut">* under 5 trades: too few to read anything into.</p>${note}`;
+ $('#main').innerHTML=h}
+const dlg=$('#dlg');
+let open=null;
+function openTrade(id){const t=T.find(x=>x.id==id);if(!t)return;open=id;
+ const facts=[['Date',t.date+' '+t.time],['Session',t.kz],['Setup',t.setup],['Strategy',t.strategy],['Side / bias',t.bias],['HTF',t.htf],['Max RR',t.maxRR],['Drawdown before 1R',t.ddBefore],['Drawdown after 1R',t.ddAfter]];
+ dlg.innerHTML=`<form><h2>Trade #${esc(t.n)} · <span class="${cls(res(t))}">${R(res(t))}</span></h2>
+ <table><tbody>${facts.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v??'–')}</td></tr>`).join('')}</tbody></table>
+ <p>${(t.context||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}<br>${(t.confluences||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</p>
+ ${t.comment?`<p class="mut">${esc(t.comment)}</p>`:''}${t.unclear?'<p class="mut">Confirmation candle could not be read, so the early entry is left unchanged.</p>':''}${/^https:\/\//.test(t.url)?`<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Open in Notion for the screenshots</a></p>`:''}
+ <p><label>Review notes (saved on this device only)<textarea name="review">${esc(NOTES[t.id])}</textarea></label></p>
+ <p class="seg"><button class="on">Save note</button><button type="button" data-close>Close</button></p><p class="dn" id="err"></p></form>`;
+ dlg.showModal()}
+function openDay(d){open=null;const l=sorted().filter(t=>t.date==d&&match(t));
+ dlg.innerHTML=`<form data-daykey="${d}"><h2>${d}</h2>${l.length?rows(l):'<p class="mut">No trades this day.</p>'}<p><label>Daily journal (saved on this device only)<textarea name="note">${esc(DAYS[d])}</textarea></label></p><p class="seg"><button class="on">Save note</button><button type="button" data-close>Close</button></p><p class="dn" id="err"></p></form>`;dlg.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view],[data-k],[data-early],[data-month],[data-day],[data-id],[data-close],[data-conf],[data-clear]');if(!b)return;const d=b.dataset;
+ if(d.conf){const a=S.g.conf,i=a.indexOf(d.conf);i<0?a.push(d.conf):a.splice(i,1);save();return render()}
+ if('clear'in d){S.g={strategy:'',htf:'',conf:[]};save();return render()}
+ buzz();
+ if(d.view){S.view=d.view;save();return render()}
+ if('close'in d)return dlg.close();
+ if(d.id){if(dlg.open)dlg.close();return openTrade(d.id)}
+ if(d.day)return openDay(d.day);
+ if(d.k)S.k=+d.k;if(d.early)S.early=d.early=='1';if(d.month)S.month=d.month;save();render()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset?.id){e.preventDefault();openTrade(e.target.dataset.id)}});
+document.addEventListener('change',e=>{const g=e.target.dataset.g;if(g){S.g[g]=e.target.value;save();render()}const k=e.target.dataset.f;if(k){S.f[k]=e.target.value;save();render()}});
+dlg.addEventListener('submit',e=>{e.preventDefault();const form=e.target,v=Object.fromEntries(new FormData(form)),day=form.dataset.daykey;
+ const map=day?DAYS:NOTES,key=day||open,text=day?v.note:v.review;if(text.trim())map[key]=text;else delete map[key];
+ if(!store(day?'xj-days':'xj-notes',map)){$('#err').textContent='Could not save on this device.';return}
+ dlg.close();render()});
+fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ T=j.trades.filter(t=>t.date&&t.maxRR!=null);UPDATED=new Date(j.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});render()
+}).catch(()=>{$('#main').innerHTML='<div class="card">Could not load the trades. Close and reopen the page.</div>'});
+</script></body></html>
