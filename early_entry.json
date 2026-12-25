@@ -113,5 +113,50 @@
   "shift": 0,
   "atFormation": true,
   "unclear": false
+ },
+ "30": {
+  "shift": 0.55,
+  "atFormation": false,
+  "unclear": false
+ },
+ "31": {
+  "shift": 0,
+  "atFormation": false,
+  "unclear": true
+ },
+ "32": {
+  "shift": 0,
+  "atFormation": false,
+  "unclear": true
+ },
+ "33": {
+  "shift": 0,
+  "atFormation": false,
+  "unclear": true
+ },
+ "34": {
+  "shift": 0,
+  "atFormation": false,
+  "unclear": true
+ },
+ "35": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
+ },
+ "36": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
+ },
+ "37": {
+  "shift": 0.25,
+  "atFormation": false,
+  "unclear": false
+ },
+ "38": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
  }
 }
