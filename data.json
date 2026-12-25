@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-25T14:51:21Z",
+  "updated": "2026-12-25T20:37:18Z",
   "trades": [
+    {
+      "id": "39",
+      "n": 39,
+      "date": "2026-09-11",
+      "time": "17:29",
+      "kz": "NY",
+      "setup": "A",
+      "bias": "Long",
+      "htf": "Pro",
+      "strategy": "m15 FVG",
+      "confluences": [
+        "1D Закреп",
+        "4H Закреп",
+        "M15 Imb",
+        "M1 Sweep",
+        "m1 EMA Break",
+        "M1 ChoCh",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Long",
+        "m15 Long"
+      ],
+      "maxRR": 0,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "NY stock market open",
+      "url": "https://app.notion.com/p/39-441ae45db2f080f082f1c90682100150"
+    },
     {
       "id": "38",
       "n": 38,
