@@ -1,6 +1,200 @@
 {
-  "updated": "2026-12-26T12:40:13Z",
+  "updated": "2026-12-26T14:24:51Z",
   "trades": [
+    {
+      "id": "52",
+      "n": 52,
+      "date": "2026-09-18",
+      "time": "20:11",
+      "kz": "NY",
+      "setup": "C",
+      "bias": "Short",
+      "htf": "Counter",
+      "strategy": "m15 FVG inverse+",
+      "confluences": [
+        "1D Закреп",
+        "PDH Sweep",
+        "4H Imb",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M15 Imb",
+        "M1 Sweep",
+        "M1 i-ChoCh",
+        "m1 EMA Break",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0.2,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/52-442ae45db2f080069fe3c5d70a7d2249"
+    },
+    {
+      "id": "51",
+      "n": 51,
+      "date": "2026-09-18",
+      "time": "18:06",
+      "kz": "NY",
+      "setup": "A",
+      "bias": "Long",
+      "htf": "Pro",
+      "strategy": "m15 FVG",
+      "confluences": [
+        "1D Закреп",
+        "PDH Sweep",
+        "4H Imb",
+        "M15 Imb",
+        "M1 Sweep",
+        "M1 i-ChoCh",
+        "m1 EMA Break",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0.77,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/51-442ae45db2f080a88a51ef117a2d794f"
+    },
+    {
+      "id": "50",
+      "n": 50,
+      "date": "2026-09-18",
+      "time": "15:48",
+      "kz": "Lunch",
+      "setup": "C",
+      "bias": "Short",
+      "htf": "Counter",
+      "strategy": "m15 FVG inverse+",
+      "confluences": [
+        "1D Закреп",
+        "PDH Sweep",
+        "4H Imb",
+        "4H Sweep",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M15 Imb",
+        "M1 Sweep",
+        "M1 i-ChoCh",
+        "m1 EMA Break",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0.56,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/50-442ae45db2f080678058d0e716d7e1a3"
+    },
+    {
+      "id": "49",
+      "n": 49,
+      "date": "2026-09-18",
+      "time": "14:25",
+      "kz": "London",
+      "setup": "B",
+      "bias": "Long",
+      "htf": "Pro",
+      "strategy": "m15 FVG inverse",
+      "confluences": [
+        "1D Закреп",
+        "PDH Sweep",
+        "4H Imb",
+        "4H Sweep",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M1 i-ChoCh",
+        "m1 EMA Break",
+        "M1 Imb"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "No sweep",
+      "url": "https://app.notion.com/p/49-442ae45db2f080fa8e0dcc6a9774c169"
+    },
+    {
+      "id": "48",
+      "n": 48,
+      "date": "2026-09-18",
+      "time": "12:31",
+      "kz": "London",
+      "setup": "B",
+      "bias": "Long",
+      "htf": "Pro",
+      "strategy": "m15 FVG",
+      "confluences": [
+        "1D Закреп",
+        "PDH Sweep",
+        "4H Imb",
+        "4H Sweep",
+        "M15 Закреп",
+        "M15 Imb",
+        "M1 Sweep",
+        "M1 EMA Hold",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0.56,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "No choch",
+      "url": "https://app.notion.com/p/48-442ae45db2f0805f86dcf794fb17ca48"
+    },
+    {
+      "id": "47",
+      "n": 47,
+      "date": "2026-09-18",
+      "time": "11:58",
+      "kz": "London",
+      "setup": "B",
+      "bias": "Long",
+      "htf": "Pro",
+      "strategy": "m15 FVG",
+      "confluences": [
+        "1D Закреп",
+        "PDH Sweep",
+        "4H Imb",
+        "4H Sweep",
+        "M15 Закреп",
+        "M15 Imb",
+        "M1 Sweep",
+        "M1 EMA Hold",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0.35,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "No choch",
+      "url": "https://app.notion.com/p/47-442ae45db2f080a5a0fdc03c1b459b19"
+    },
     {
       "id": "46",
       "n": 46,
@@ -32,7 +226,9 @@
       "ddAfter": -1,
       "comment": "Candle that formed m1 FVG, not FVG itself",
       "url": "https://app.notion.com/p/46-442ae45db2f08076ae70f7a4511e54cf",
-      "atFormation": true
+      "shift": 0,
+      "atFormation": true,
+      "unclear": false
     },
     {
       "id": "45",
@@ -52,7 +248,7 @@
         "M15 Закреп",
         "M15 Imb",
         "M1 i-ChoCh",
-        "m1 EMA Break",
+        "M1 EMA Hold",
         "M1 Imb Formation"
       ],
       "context": [
@@ -65,7 +261,9 @@
       "ddAfter": -1,
       "comment": "Candle that formed m1 FVG, not FVG itself",
       "url": "https://app.notion.com/p/45-442ae45db2f08050ae33f9a025fece38",
-      "atFormation": true
+      "shift": 0,
+      "atFormation": true,
+      "unclear": false
     },
     {
       "id": "44",
@@ -101,7 +299,9 @@
       "ddAfter": null,
       "comment": "Candle that formed m1 FVG, not FVG itself",
       "url": "https://app.notion.com/p/44-442ae45db2f08003a59cc2d7edd7a899",
-      "atFormation": true
+      "shift": 0,
+      "atFormation": true,
+      "unclear": false
     },
     {
       "id": "43",
@@ -134,7 +334,10 @@
       "ddBefore": -0.2,
       "ddAfter": -1,
       "comment": "No sweep and choch in m1",
-      "url": "https://app.notion.com/p/43-442ae45db2f080779f76c0d43a91b045"
+      "url": "https://app.notion.com/p/43-442ae45db2f080779f76c0d43a91b045",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "42",
@@ -167,7 +370,9 @@
       "ddAfter": null,
       "comment": "Candle that formed m1 FVG, not FVG itself",
       "url": "https://app.notion.com/p/42-442ae45db2f080dc839ad96cdbc7e639",
-      "atFormation": true
+      "shift": 0,
+      "atFormation": true,
+      "unclear": false
     },
     {
       "id": "41",
@@ -198,7 +403,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "No sweep and choch in m1",
-      "url": "https://app.notion.com/p/41-442ae45db2f080fba57ddb3668099112"
+      "url": "https://app.notion.com/p/41-442ae45db2f080fba57ddb3668099112",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "40",
@@ -233,7 +441,9 @@
       "ddAfter": 0.57,
       "comment": "Candle that formed m1 FVG, not FVG itself",
       "url": "https://app.notion.com/p/40-442ae45db2f0803cb2a7ddf2e28a4d6c",
-      "atFormation": true
+      "shift": 0,
+      "atFormation": true,
+      "unclear": false
     },
     {
       "id": "39",
@@ -263,7 +473,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "NY stock market open",
-      "url": "https://app.notion.com/p/39-441ae45db2f080f082f1c90682100150"
+      "url": "https://app.notion.com/p/39-441ae45db2f080f082f1c90682100150",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "38",
