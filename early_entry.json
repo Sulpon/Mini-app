@@ -158,5 +158,45 @@
   "shift": 0,
   "atFormation": true,
   "unclear": false
+ },
+ "46": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
+ },
+ "45": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
+ },
+ "44": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
+ },
+ "43": {
+  "shift": 0,
+  "atFormation": false,
+  "unclear": true
+ },
+ "42": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
+ },
+ "41": {
+  "shift": 0,
+  "atFormation": false,
+  "unclear": true
+ },
+ "40": {
+  "shift": 0,
+  "atFormation": true,
+  "unclear": false
+ },
+ "39": {
+  "shift": 0,
+  "atFormation": false,
+  "unclear": true
  }
 }
