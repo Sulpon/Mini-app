@@ -1,6 +1,37 @@
 {
-  "updated": "2026-12-26T14:24:51Z",
+  "updated": "2026-12-26T14:57:13Z",
   "trades": [
+    {
+      "id": "53",
+      "n": 53,
+      "date": "2026-09-21",
+      "time": "14:54",
+      "kz": "London",
+      "setup": "C",
+      "bias": "Short",
+      "htf": "Counter",
+      "strategy": "m15 FVG inverse+",
+      "confluences": [
+        "4H Imb",
+        "4H Sweep",
+        "M15 Sweep",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M15 Imb",
+        "M1 EMA Hold",
+        "M1 Imb"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0.87,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/53-442ae45db2f0803ba807f9d95e3fdb34"
+    },
     {
       "id": "52",
       "n": 52,
@@ -32,7 +63,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "",
-      "url": "https://app.notion.com/p/52-442ae45db2f080069fe3c5d70a7d2249"
+      "url": "https://app.notion.com/p/52-442ae45db2f080069fe3c5d70a7d2249",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "51",
@@ -63,7 +97,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "",
-      "url": "https://app.notion.com/p/51-442ae45db2f080a88a51ef117a2d794f"
+      "url": "https://app.notion.com/p/51-442ae45db2f080a88a51ef117a2d794f",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "50",
@@ -97,7 +134,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "",
-      "url": "https://app.notion.com/p/50-442ae45db2f080678058d0e716d7e1a3"
+      "url": "https://app.notion.com/p/50-442ae45db2f080678058d0e716d7e1a3",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "49",
@@ -129,7 +169,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "No sweep",
-      "url": "https://app.notion.com/p/49-442ae45db2f080fa8e0dcc6a9774c169"
+      "url": "https://app.notion.com/p/49-442ae45db2f080fa8e0dcc6a9774c169",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "48",
@@ -161,7 +204,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "No choch",
-      "url": "https://app.notion.com/p/48-442ae45db2f0805f86dcf794fb17ca48"
+      "url": "https://app.notion.com/p/48-442ae45db2f0805f86dcf794fb17ca48",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "47",
@@ -193,7 +239,10 @@
       "ddBefore": -1,
       "ddAfter": -1,
       "comment": "No choch",
-      "url": "https://app.notion.com/p/47-442ae45db2f080a5a0fdc03c1b459b19"
+      "url": "https://app.notion.com/p/47-442ae45db2f080a5a0fdc03c1b459b19",
+      "shift": 0,
+      "atFormation": false,
+      "unclear": true
     },
     {
       "id": "46",
