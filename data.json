@@ -1,6 +1,68 @@
 {
-  "updated": "2026-12-27T05:56:21Z",
+  "updated": "2026-12-27T13:32:16Z",
   "trades": [
+    {
+      "id": "55",
+      "n": 55,
+      "date": "2026-09-21",
+      "time": "17:44",
+      "kz": "NY",
+      "setup": "C",
+      "bias": "Short",
+      "htf": "Counter",
+      "strategy": "m15 FVG inverse",
+      "confluences": [
+        "4H Imb",
+        "4H Sweep",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M15 Sweep",
+        "M1 EMA Hold",
+        "M1 i-ChoCh",
+        "M1 Imb"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 2.6,
+      "ddBefore": -0.8,
+      "ddAfter": 0.55,
+      "comment": "",
+      "url": "https://app.notion.com/p/55-443ae45db2f08035a5c9f5a9a405bbe6"
+    },
+    {
+      "id": "54",
+      "n": 54,
+      "date": "2026-09-21",
+      "time": "16:05",
+      "kz": "Lunch",
+      "setup": "C",
+      "bias": "Short",
+      "htf": "Counter",
+      "strategy": "m15 FVG inverse",
+      "confluences": [
+        "4H Imb",
+        "4H Sweep",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M15 Sweep",
+        "M1 EMA Hold",
+        "M1 i-ChoCh",
+        "M1 Imb"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Long"
+      ],
+      "maxRR": 0.3,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/54-443ae45db2f080ce95f9e0a7991b6b44"
+    },
     {
       "id": "53",
       "n": 53,
