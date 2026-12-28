@@ -1,6 +1,132 @@
 {
-  "updated": "2026-12-28T02:54:25Z",
+  "updated": "2026-12-28T11:46:27Z",
   "trades": [
+    {
+      "id": "60",
+      "n": 60,
+      "date": "2026-09-22",
+      "time": "20:30",
+      "kz": "NY",
+      "setup": "C",
+      "bias": "Long",
+      "htf": "Counter",
+      "strategy": "m15 FVG",
+      "confluences": [
+        "PDH Sweep",
+        "4H Inverse",
+        "M15 Imb",
+        "M1 Sweep",
+        "m1 EMA Break",
+        "M1 i-ChoCh",
+        "M1 Imb"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Short"
+      ],
+      "maxRR": 2.3,
+      "ddBefore": -0.7,
+      "ddAfter": 1,
+      "comment": "",
+      "url": "https://app.notion.com/p/60-444ae45db2f080e38bb3d1e7cb1fa8a9"
+    },
+    {
+      "id": "59",
+      "n": 59,
+      "date": "2026-09-22",
+      "time": "18:44",
+      "kz": "NY",
+      "setup": "C",
+      "bias": "Long",
+      "htf": "Counter",
+      "strategy": "m15 FVG inverse+",
+      "confluences": [
+        "PDH Sweep",
+        "4H Inverse",
+        "M15 Sweep",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M15 Imb",
+        "M1 Sweep",
+        "m1 EMA Break",
+        "M1 i-ChoCh",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Short"
+      ],
+      "maxRR": 0.1,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/59-444ae45db2f08095a2f5f521ae8cd5a3"
+    },
+    {
+      "id": "58",
+      "n": 58,
+      "date": "2026-09-22",
+      "time": "17:56",
+      "kz": "NY",
+      "setup": "C",
+      "bias": "Long",
+      "htf": "Counter",
+      "strategy": "m15 FVG inverse+",
+      "confluences": [
+        "PDH Sweep",
+        "4H Inverse",
+        "M15 Sweep",
+        "M15 Counter Imb",
+        "M15 Inverse",
+        "M15 Imb",
+        "M1 Sweep",
+        "M1 EMA Hold",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Short"
+      ],
+      "maxRR": 0.39,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/58-444ae45db2f080c891bdf0e7e6d54b5e"
+    },
+    {
+      "id": "57",
+      "n": 57,
+      "date": "2026-09-22",
+      "time": "15:39",
+      "kz": "Lunch",
+      "setup": "C",
+      "bias": "Long",
+      "htf": "Counter",
+      "strategy": "m15 FVG",
+      "confluences": [
+        "PDH Sweep",
+        "4H Inverse",
+        "M15 Counter Imb",
+        "M15 Imb",
+        "M1 Sweep",
+        "M1 i-ChoCh",
+        "m1 EMA Break",
+        "M1 Imb Formation"
+      ],
+      "context": [
+        "1D Long",
+        "4H Short",
+        "m15 Short"
+      ],
+      "maxRR": 0.84,
+      "ddBefore": -1,
+      "ddAfter": -1,
+      "comment": "",
+      "url": "https://app.notion.com/p/57-444ae45db2f080ecb398c131686f7659"
+    },
     {
       "id": "55",
       "n": 55,
